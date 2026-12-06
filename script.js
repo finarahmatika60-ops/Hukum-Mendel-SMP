@@ -1,14 +1,16 @@
 /* ============================================================
-   MENDEL CROSSING LAB — Skor 50 per Lab (Total 100)
+   MENDEL CROSSING LAB — Final (header Punnett tetap)
+   Skor 50 per lab, total 100
    ============================================================ */
 
-const STORAGE_KEY = 'mcl_state_v3';
+const STORAGE_KEY = 'mcl_state_v4';
 const DI_ORDER = ['YS','Ys','yS','ys'];
 
-// Skor maksimum per tahap
-const MAX = {
-  mono: { t1:10, t2:10, t3:20, t4:10, total:50 },
-  di:   { t1:5,  t2:8,  t3:8,  t4:16, t5:13, total:50 }
+// Header Punnett tetap (bukan dari input siswa)
+const HEADER = {
+  monoF1: { top:['b','b'], side:['B','B'], expected:['Bb','Bb','Bb','Bb'] },
+  monoF2: { top:['B','b'], side:['B','b'], expected:['BB','Bb','Bb','bb'] },
+  di:     { top:['YS','Ys','yS','ys'], side:['YS','Ys','yS','ys'] }
 };
 
 let state = {
@@ -28,8 +30,8 @@ function goTo(pageId) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  if (pageId === 'page-mono') { syncMonoF1Header(); syncMonoF2Header(); }
-  if (pageId === 'page-di')   { buildDiPunnett(); }
+  if (pageId === 'page-mono') buildMonoPunnettF1(), buildMonoPunnettF2();
+  if (pageId === 'page-di')   buildDiPunnett();
   if (pageId === 'page-result') renderReport();
 }
 
@@ -52,14 +54,13 @@ function saveIdentity(e) {
   goTo('page-menu');
 }
 
-/* ================= PARSING GAMET ================= */
+/* ================= PARSING & NORMALISASI ================= */
 function parseGametInput(raw) {
   if (!raw) return [];
   let s = raw.replace(/\bdan\b/gi, ' ');
   s = s.replace(/[^A-Za-z]/g, '');
-  return s.split('').map(c => c);
+  return s.split('');
 }
-
 function normalizeGeno(str) {
   if (!str) return '';
   str = str.replace(/[^A-Za-z]/g, '');
@@ -78,99 +79,72 @@ function normalizeGeno(str) {
   return result;
 }
 function eqGeno(a,b) { const x = normalizeGeno(a), y = normalizeGeno(b); return x !== '' && x === y; }
-
-function parseGametList(raw, expectedLength) {
+function parseGametList(raw, len) {
   const letters = parseGametInput(raw);
-  if (expectedLength === 1) return letters;
+  if (len === 1) return letters;
   const out = [];
-  for (let i = 0; i + expectedLength <= letters.length; i += expectedLength) {
-    out.push(letters.slice(i, i + expectedLength).join(''));
-  }
+  for (let i = 0; i + len <= letters.length; i += len) out.push(letters.slice(i, i+len).join(''));
   return out;
 }
 
-/* ================= MONOHIBRID: HEADER AUTO ================= */
-function syncMonoF1Header() {
-  const gam1 = parseGametList(document.getElementById('m-g1').value, 1);
-  const gam2 = parseGametList(document.getElementById('m-g2').value, 1);
-  const g1 = normalizeGeno(gam1[0] || '') || '?';
-  const g2 = normalizeGeno(gam2[0] || '') || '?';
-
+/* ================= MONOHIBRID: PUNNETT F1 (header tetap) ================= */
+function buildMonoPunnettF1() {
   const t = document.getElementById('punnett-f1');
   if (!t) return;
+  const h = HEADER.monoF1;
   const prev = ['f1-1','f1-2','f1-3','f1-4'].map(id => document.getElementById(id)?.value || '');
 
-  // Atas: gamet induk 2 (bb -> b,b). Samping: gamet induk 1 (BB -> B,B)
   t.innerHTML = `
-    <tr><th>×</th>
-      <th class="${g2!=='?'?'auto-filled':''}">${g2}</th>
-      <th class="${g2!=='?'?'auto-filled':''}">${g2}</th></tr>
-    <tr><th class="${g1!=='?'?'auto-filled':''}">${g1}</th>
+    <tr><th>×</th><th>${h.top[0]}</th><th>${h.top[1]}</th></tr>
+    <tr><th>${h.side[0]}</th>
       <td><input id="f1-1" class="punnett-input" maxlength="4"></td>
       <td><input id="f1-2" class="punnett-input" maxlength="4"></td></tr>
-    <tr><th class="${g1!=='?'?'auto-filled':''}">${g1}</th>
+    <tr><th>${h.side[1]}</th>
       <td><input id="f1-3" class="punnett-input" maxlength="4"></td>
       <td><input id="f1-4" class="punnett-input" maxlength="4"></td></tr>`;
 
   prev.forEach((v,i) => { const el = document.getElementById('f1-'+(i+1)); if (el) el.value = v; });
 }
 
-function syncMonoF2Header() {
-  const gam3 = parseGametList(document.getElementById('m-g3').value, 1);
-  const gam4 = parseGametList(document.getElementById('m-g4').value, 1);
-  const h1a = normalizeGeno(gam3[0] || '') || '?';
-  const h1b = normalizeGeno(gam3[1] || gam3[0] || '') || '?';
-  const h2a = normalizeGeno(gam4[0] || '') || '?';
-  const h2b = normalizeGeno(gam4[1] || gam4[0] || '') || '?';
-
+/* ================= MONOHIBRID: PUNNETT F2 (header tetap) ================= */
+function buildMonoPunnettF2() {
   const t = document.getElementById('punnett-f2');
   if (!t) return;
+  const h = HEADER.monoF2;
   const prev = ['f2-1','f2-2','f2-3','f2-4'].map(id => document.getElementById(id)?.value || '');
 
   t.innerHTML = `
-    <tr><th>×</th>
-      <th class="${h1a!=='?'?'auto-filled':''}">${h1a}</th>
-      <th class="${h1b!=='?'?'auto-filled':''}">${h1b}</th></tr>
-    <tr><th class="${h2a!=='?'?'auto-filled':''}">${h2a}</th>
+    <tr><th>×</th><th>${h.top[0]}</th><th>${h.top[1]}</th></tr>
+    <tr><th>${h.side[0]}</th>
       <td><input id="f2-1" class="punnett-input" maxlength="4"></td>
       <td><input id="f2-2" class="punnett-input" maxlength="4"></td></tr>
-    <tr><th class="${h2b!=='?'?'auto-filled':''}">${h2b}</th>
+    <tr><th>${h.side[1]}</th>
       <td><input id="f2-3" class="punnett-input" maxlength="4"></td>
       <td><input id="f2-4" class="punnett-input" maxlength="4"></td></tr>`;
 
   prev.forEach((v,i) => { const el = document.getElementById('f2-'+(i+1)); if (el) el.value = v; });
 }
 
-/* ================= DIHIBRID: PUNNETT ================= */
-function getDiGametsFromInput() {
-  return ['d-g3a','d-g3b','d-g3c','d-g3d'].map(id => normalizeGeno(document.getElementById(id)?.value || ''));
-}
-
+/* ================= DIHIBRID: PUNNETT 4×4 (SELALU TAMPIL) ================= */
 function buildDiPunnett() {
   const t = document.getElementById('punnett-di');
   if (!t) return;
+  // Sembunyikan warning jika ada
   const warn = document.getElementById('di-punnett-warning');
-  const gamets = getDiGametsFromInput();
-  const filledCount = gamets.filter(Boolean).length;
+  if (warn) warn.style.display = 'none';
 
+  const h = HEADER.di;
   const prev = [];
   for (let r=0; r<4; r++) {
     prev[r] = [];
     for (let c=0; c<4; c++) prev[r][c] = document.getElementById('di-c'+r+'-'+c)?.value || '';
   }
 
-  if (filledCount === 0) {
-    if (warn) warn.style.display = 'block';
-    t.innerHTML = '';
-    return;
-  }
-  if (warn) warn.style.display = 'none';
-
   let html = '<tr><th>×</th>';
-  gamets.forEach(g => html += `<th>${g || '?'}</th>`);
+  h.top.forEach(g => html += `<th>${g}</th>`);
   html += '</tr>';
   for (let r=0; r<4; r++) {
-    html += `<tr><th>${gamets[r] || '?'}</th>`;
+    html += `<tr><th>${h.side[r]}</th>`;
     for (let c=0; c<4; c++) html += `<td><input id="di-c${r}-${c}" class="punnett-input" maxlength="4"></td>`;
     html += '</tr>';
   }
@@ -194,9 +168,10 @@ function markConclusion(which) {
 
 /* ================= CHECK MONOHIBRID (maks 50) =================
    T1 = 10 (2 gamet × 5)
-   T2 = 10 (4 kotak × 1,5 = 6? → gunakan 4×1=4 + geno 3 + feno 3 = 10)
-   T3 = 20 (2 gamet × 2 = 4 + 4 kotak F2 × 4 = 16)
+   T2 = 10 (4 kotak × 1 + geno 3 + feno 3)
+   T3 = 20 (2 gamet × 2 + 4 kotak × 4)
    T4 = 10 (rasio geno 5 + rasio feno 5)
+   Kesimpulan: tidak dinilai
 ============================================================== */
 function checkMono() {
   const A = {
@@ -218,7 +193,7 @@ function checkMono() {
   fb.innerHTML = '';
   const items = [];
 
-  /* --- TAHAP 1: 10 poin (2 × 5) --- */
+  // T1: 10
   let t1 = 0;
   const g1list = parseGametList(A.g1, 1);
   const g2list = parseGametList(A.g2, 1);
@@ -229,23 +204,21 @@ function checkMono() {
   items.push({ ok:g1ok, msg:`Gamet Induk 1 (BB) = ${A.g1||'—'}`, hint:'Homozigot BB → gamet B.' });
   items.push({ ok:g2ok, msg:`Gamet Induk 2 (bb) = ${A.g2||'—'}`, hint:'Homozigot bb → gamet b.' });
 
-  /* --- TAHAP 2: 10 poin (4 kotak × 1 + geno 3 + feno 3) --- */
+  // T2: 10
   let t2 = 0;
   A.punnettF1.forEach((v,i) => {
     const ok = eqGeno(v,'Bb');
-    if (ok) t2 += 1; // 4×1 = 4
+    if (ok) t2 += 1;
     items.push({ ok, msg:`Kotak F1 #${i+1} = ${v||'—'}`, hint:'B + b = Bb.' });
   });
-  // Genotipe F1 (3 poin): "100% Bb", "Bb", "semua Bb"
   const f1gCheck = eqGeno(A.f1_geno,'Bb') || /100\s*%.*Bb/i.test(A.f1_geno) || /semua.*Bb/i.test(A.f1_geno) || /\bBb\b/.test(A.f1_geno);
   if (f1gCheck) t2 += 3;
-  // Fenotipe F1 (3 poin): mengandung "hitam"
   const f1fOk = /hitam/i.test(A.f1_feno);
   if (f1fOk) t2 += 3;
   items.push({ ok:f1gCheck, msg:`Genotipe F1 = ${A.f1_geno||'—'}`, hint:'Semua Bb (100% Bb).' });
   items.push({ ok:f1fOk, msg:`Fenotipe F1 = ${A.f1_feno||'—'}`, hint:'Semua bulu hitam (100%).' });
 
-  /* --- TAHAP 3: 20 poin (2 gamet × 2 + 4 kotak × 4) --- */
+  // T3: 20
   let t3 = 0;
   const g3list = parseGametList(A.g3, 1);
   const g4list = parseGametList(A.g4, 1);
@@ -256,14 +229,14 @@ function checkMono() {
   items.push({ ok:g3ok, msg:`Gamet Induk 1 (Bb) = ${A.g3||'—'}`, hint:'Bb → B dan b.' });
   items.push({ ok:g4ok, msg:`Gamet Induk 2 (Bb) = ${A.g4||'—'}`, hint:'Bb → B dan b.' });
 
-  const expectedF2 = ['BB','Bb','Bb','bb'];
+  const expectedF2 = HEADER.monoF2.expected;
   A.punnettF2.forEach((v,i) => {
     const ok = eqGeno(v, expectedF2[i]);
-    if (ok) t3 += 4; // 4×4 = 16
+    if (ok) t3 += 4;
     items.push({ ok, msg:`Kotak F2 #${i+1} = ${v||'—'}`, hint:`Seharusnya ${expectedF2[i]}.` });
   });
 
-  /* --- TAHAP 4: 10 poin (rasio geno 5 + rasio feno 5) --- */
+  // T4: 10
   let t4 = 0;
   const rgOk = /^1\s*:\s*2\s*:\s*1$/i.test(A.ratio_geno.replace(/\s/g,''));
   if (rgOk) t4 += 5;
@@ -297,11 +270,12 @@ function checkMono() {
 }
 
 /* ================= CHECK DIHIBRID (maks 50) =================
-   T1 = 5 (2 gamet: 2,5 + 2,5 → bulatkan 2 + 3)
+   T1 = 5 (gamet 2 + 3)
    T2 = 8 (geno 4 + feno 4)
    T3 = 8 (4 gamet × 2)
    T4 = 16 (16 kotak × 1)
-   T5 = 13 (4 fenotipe × 2 = 8 + rasio 5)
+   T5 = 13 (4 fenotipe × 2 + rasio 5)
+   Kesimpulan & genotipe opsional: tidak dinilai
 ============================================================== */
 function checkDi() {
   const A = {
@@ -335,7 +309,7 @@ function checkDi() {
   fb.innerHTML = '';
   const items = [];
 
-  /* --- TAHAP 1: 5 poin (2 + 3) --- */
+  // T1: 5
   let t1 = 0;
   const g1ok = eqGeno(A.g1,'YS');
   const g2ok = eqGeno(A.g2,'ys');
@@ -344,7 +318,7 @@ function checkDi() {
   items.push({ ok:g1ok, msg:`Gamet Induk 1 (YYSS) = ${A.g1||'—'}`, hint:'YYSS → gamet YS.' });
   items.push({ ok:g2ok, msg:`Gamet Induk 2 (yyss) = ${A.g2||'—'}`, hint:'yyss → gamet ys.' });
 
-  /* --- TAHAP 2: 8 poin (geno 4 + feno 4) --- */
+  // T2: 8
   let t2 = 0;
   const f1gOk = eqGeno(A.f1_geno,'YySs');
   if (f1gOk) t2 += 4;
@@ -353,34 +327,32 @@ function checkDi() {
   items.push({ ok:f1gOk, msg:`Genotipe F1 = ${A.f1_geno||'—'}`, hint:'YySs.' });
   items.push({ ok:f1fOk, msg:`Fenotipe F1 = ${A.f1_feno||'—'}`, hint:'Kuning-halus.' });
 
-  /* --- TAHAP 3: 8 poin (4 gamet × 2) --- */
+  // T3: 8
   const given = A.gamets.map(normalizeGeno).filter(Boolean);
   const matchedCount = DI_ORDER.filter(g => given.includes(g)).length;
-  const t3 = matchedCount * 2; // 4×2 = 8
+  const t3 = matchedCount * 2;
   items.push({
     ok: matchedCount === 4,
     msg: `Gamet F1 terisi: ${given.join(', ')||'—'} (${matchedCount}/4 benar → ${t3}/8)`,
     hint: 'Gamet dari YySs: YS, Ys, yS, ys.'
   });
 
-  /* --- TAHAP 4: 16 poin (16 kotak × 1) --- */
-  const headerGamets = A.gamets.map(normalizeGeno);
+  // T4: 16 — pemeriksaan sesuai persilangan YySs × YySs (header tetap)
   let cellOK = 0;
   for (let r=0; r<4; r++) {
     for (let c=0; c<4; c++) {
-      if (!headerGamets[r] || !headerGamets[c]) continue;
-      const expected = normalizeGeno(headerGamets[r] + headerGamets[c]);
+      const expected = normalizeGeno(HEADER.di.side[r] + HEADER.di.top[c]);
       if (normalizeGeno(A.punnett[r][c]) === expected) cellOK++;
     }
   }
-  const t4 = cellOK; // 16×1 = 16
+  const t4 = cellOK;
   items.push({
     ok: cellOK === 16,
     msg: `Kotak Punnett 4×4: ${cellOK}/16 benar → ${t4}/16`,
     hint: 'Isi kotak = gamet baris + gamet kolom. Contoh: YS + ys = YySs.'
   });
 
-  /* --- TAHAP 5: 13 poin (4 fenotipe × 2 = 8 + rasio 5) --- */
+  // T5: 13
   let t5 = 0;
   if (A.fen.kh === 9) t5 += 2;
   if (A.fen.kk === 3) t5 += 2;
@@ -450,8 +422,7 @@ function collectAllInputs() {
 function saveProgress() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(collectAllInputs()));
-    const btns = document.querySelectorAll('.btn-secondary');
-    btns.forEach(btn => {
+    document.querySelectorAll('.btn-secondary').forEach(btn => {
       if (btn.textContent.includes('SIMPAN')) {
         const orig = btn.textContent;
         btn.textContent = '✓ Tersimpan';
@@ -508,7 +479,7 @@ function resetMono() {
   document.getElementById('m-conclusion-status').textContent = 'Belum diisi';
   document.getElementById('m-conclusion-status').classList.remove('filled');
   state.mono = { checked:false, score:0, correct:0, wrong:0, breakdown:{t1:0,t2:0,t3:0,t4:0}, answers:{}, conclusionFilled:false };
-  syncMonoF1Header(); syncMonoF2Header();
+  buildMonoPunnettF1(); buildMonoPunnettF2();
   updateBadges(); saveProgress();
 }
 
@@ -558,16 +529,13 @@ function renderReport() {
     <p><b>Sekolah:</b> ${id.school||'-'}</p>
     <p><b>Tanggal:</b> ${state.startDate ? new Date(state.startDate).toLocaleDateString('id-ID') : '-'}</p>`;
 
-  // Tampilkan nilai per lab atau "belum dikerjakan"
   document.getElementById('report-mono-score').textContent =
     state.mono.checked ? `${state.mono.score}/50` : 'belum dikerjakan';
   document.getElementById('report-di-score').textContent =
     state.di.checked ? `${state.di.score}/50` : 'belum dikerjakan';
 
-  // Total: hanya jika kedua lab sudah dikerjakan
   if (state.mono.checked && state.di.checked) {
-    const total = state.mono.score + state.di.score;
-    document.getElementById('report-total').textContent = `${total}/100`;
+    document.getElementById('report-total').textContent = `${state.mono.score + state.di.score}/100`;
   } else {
     document.getElementById('report-total').textContent = 'belum dikerjakan';
   }
@@ -578,10 +546,7 @@ function renderReport() {
   let status;
   if (!state.mono.checked && !state.di.checked) status = 'BELUM SELESAI';
   else if (!state.mono.checked || !state.di.checked) status = 'SEBAGIAN SELESAI';
-  else {
-    const total = state.mono.score + state.di.score;
-    status = total >= 75 ? 'SELESAI · TUNTAS' : 'SELESAI · PERLU PERBAIKAN';
-  }
+  else status = (state.mono.score + state.di.score >= 75) ? 'SELESAI · TUNTAS' : 'SELESAI · PERLU PERBAIKAN';
   document.getElementById('report-status').textContent = status;
   document.getElementById('report-code').textContent = genSubmissionCode();
 }
@@ -619,10 +584,8 @@ function downloadPDF() {
   const monoF1 = [[m.punnettF1?.[0], m.punnettF1?.[1]],[m.punnettF1?.[2], m.punnettF1?.[3]]];
   const monoF2 = [[m.punnettF2?.[0], m.punnettF2?.[1]],[m.punnettF2?.[2], m.punnettF2?.[3]]];
   const diGrid = d.punnett || [['','','',''],['','','',''],['','','',''],['','','','']];
-  const diHeaders = (d.gamets || ['','','','']).map(g => normalizeGeno(g));
 
   const totalScore = (state.mono.checked && state.di.checked) ? (state.mono.score + state.di.score) : null;
-
   const monoScoreLine = state.mono.checked ? `${state.mono.score}/50` : 'belum dikerjakan';
   const diScoreLine   = state.di.checked   ? `${state.di.score}/50`   : 'belum dikerjakan';
   const totalScoreLine = totalScore !== null ? `${totalScore}/100` : 'belum dikerjakan (kedua lab belum selesai)';
@@ -644,11 +607,11 @@ function downloadPDF() {
     <p><b>Kasus:</b> Kelinci hitam BB × Kelinci putih bb</p>
     <p><b>Gamet Parental:</b> ${m.g1||'—'} dan ${m.g2||'—'}</p>
     <p><b>Genotipe F1:</b> ${m.f1_geno||'—'} | <b>Fenotipe F1:</b> ${m.f1_feno||'—'}</p>
-    <p><b>Kotak Punnett F1:</b> (atas = gamet induk bb, samping = gamet induk BB)</p>
+    <p><b>Kotak Punnett F1:</b> (atas = b, b ; samping = B, B)</p>
     ${punnettTable(monoF1, ['b','b'])}
     <p><b>Gamet F1:</b> ${m.g3||'—'} dan ${m.g4||'—'}</p>
-    <p><b>Kotak Punnett F2:</b></p>
-    ${punnettTable(monoF2, [normalizeGeno(m.g3||'?'), normalizeGeno(m.g4||'?')])}
+    <p><b>Kotak Punnett F2:</b> (atas = B, b ; samping = B, b)</p>
+    ${punnettTable(monoF2, ['B','b'])}
     <p><b>Perbandingan Genotipe:</b> ${m.ratio_geno||'—'}</p>
     <p><b>Perbandingan Fenotipe:</b> ${m.ratio_feno||'—'}</p>
     <p><b>Kesimpulan siswa:</b> ${m.conclusion||'—'}</p>
@@ -664,8 +627,8 @@ function downloadPDF() {
     <p><b>Gamet Parental:</b> ${d.g1||'—'} dan ${d.g2||'—'}</p>
     <p><b>Genotipe F1:</b> ${d.f1_geno||'—'} | <b>Fenotipe F1:</b> ${d.f1_feno||'—'}</p>
     <p><b>4 Gamet F1:</b> ${(d.gamets||[]).join(', ')||'—'}</p>
-    <p><b>Tabel Punnett 4×4:</b></p>
-    ${punnettTable(diGrid, diHeaders)}
+    <p><b>Tabel Punnett 4×4:</b> (header tetap YS, Ys, yS, ys)</p>
+    ${punnettTable(diGrid, ['YS','Ys','yS','ys'])}
     <p><b>Pengelompokan Fenotipe:</b></p>
     <ul style="margin:6px 0 6px 20px;">
       <li>Kuning Halus: ${d.fen?.kh||0}</li>
@@ -728,8 +691,8 @@ function downloadPDF() {
 /* ================= INIT ================= */
 window.addEventListener('DOMContentLoaded', () => {
   loadProgress();
-  syncMonoF1Header();
-  syncMonoF2Header();
+  buildMonoPunnettF1();
+  buildMonoPunnettF2();
   buildDiPunnett();
   updateBadges();
 
