@@ -30,14 +30,13 @@
   <div class="card">
     <h2>📖 Petunjuk Penggunaan</h2>
     <ol class="guide-list">
-      <li>Isi identitas terlebih dahulu.</li>
+      <li>Isi identitas (nama & kelas wajib) terlebih dahulu.</li>
       <li>Pilih laboratorium yang akan dikerjakan.</li>
       <li>Baca setiap instruksi dengan teliti.</li>
       <li>Isi semua kolom jawaban sendiri.</li>
       <li>Periksa jawaban.</li>
       <li>Selesaikan kedua aktivitas.</li>
-      <li>Unduh laporan PDF.</li>
-      <li>Kumpulkan laporan kepada guru.</li>
+      <li>Unduh laporan PDF lalu kirim ke guru lewat WhatsApp/Google Classroom.</li>
     </ol>
     <button type="button" class="btn-primary" onclick="goTo('page-intro')">Kembali</button>
   </div>
@@ -84,35 +83,38 @@
 <section id="page-mono" class="page">
   <button type="button" class="btn-back" onclick="goTo('page-menu')">← Kembali ke Menu</button>
   <h2>🐇 Laboratorium Monohibrid</h2>
-  <p class="subtitle">B = bulu hitam (dominan) · b = bulu putih (resesif)</p>
+  <p class="subtitle">B = bulu hitam (dominan) · b = bulu putih (resesif) · <b>Total 50 poin</b></p>
 
+  <!-- TAHAP 1 -->
   <div class="stage">
     <h3>Tahap 1: Gamet Parental <span class="points">10 poin</span></h3>
     <p>Induk 1: <b>BB</b> (hitam) &nbsp;×&nbsp; Induk 2: <b>bb</b> (putih)</p>
-    <p class="instruction">Tentukan gamet yang dapat dihasilkan masing-masing induk!</p>
-    <label>Gamet Induk 1 (BB): <input id="m-g1" class="answer-input" oninput="syncMonoHeader()"></label>
-    <label>Gamet Induk 2 (bb): <input id="m-g2" class="answer-input" oninput="syncMonoHeader()"></label>
+    <p class="instruction">Tentukan gamet yang dapat dihasilkan masing-masing induk.</p>
+    <label>Gamet Induk 1 (BB): <input id="m-g1" class="answer-input" oninput="syncMonoF1Header()"></label>
+    <label>Gamet Induk 2 (bb): <input id="m-g2" class="answer-input" oninput="syncMonoF1Header()"></label>
   </div>
 
+  <!-- TAHAP 2 -->
   <div class="stage">
-    <h3>Tahap 2: Filial 1 (F1) <span class="points">25 poin</span></h3>
-    <p class="instruction">Isi kotak Punnett. Header otomatis dari Tahap 1.</p>
+    <h3>Tahap 2: Filial 1 (F1) <span class="points">10 poin</span></h3>
+    <p class="instruction">Kotak Punnett memakai gamet dari Tahap 1. Isi tiap kotak dengan kombinasi alel yang bertemu.</p>
     <table class="punnett" id="punnett-f1"></table>
-    <label>Genotipe F1: <input id="m-f1-geno" class="answer-input"></label>
-    <label>Fenotipe F1: <input id="m-f1-feno" class="answer-input"></label>
+    <label>Genotipe F1: <input id="m-f1-geno" class="answer-input" placeholder="contoh: 100% Bb"></label>
+    <label>Fenotipe F1: <input id="m-f1-feno" class="answer-input" placeholder="contoh: 100% bulu hitam"></label>
   </div>
 
+  <!-- TAHAP 3 -->
   <div class="stage">
-    <h3>Tahap 3: Gamet F1 (Bb × Bb) <span class="points">15 poin</span></h3>
+    <h3>Tahap 3: Gamet F1 (Bb × Bb) &amp; Punnett F2 <span class="points">20 poin</span></h3>
     <label>Gamet Induk 1 (Bb): <input id="m-g3" class="answer-input" oninput="syncMonoF2Header()"></label>
     <label>Gamet Induk 2 (Bb): <input id="m-g4" class="answer-input" oninput="syncMonoF2Header()"></label>
-    <p class="instruction">Gamet ini akan otomatis menjadi header kotak Punnett F2 di Tahap 4.</p>
+    <p class="instruction">Isi kotak Punnett F2 berikut. Header otomatis dari gamet yang kamu isi.</p>
+    <table class="punnett" id="punnett-f2"></table>
   </div>
 
+  <!-- TAHAP 4 -->
   <div class="stage">
-    <h3>Tahap 4: Analisis Hasil F2 <span class="points">50 poin</span></h3>
-    <p class="instruction">Isi 4 kotak Punnett F2. Header otomatis dari Tahap 3.</p>
-    <table class="punnett" id="punnett-f2"></table>
+    <h3>Tahap 4: Analisis Hasil F2 <span class="points">10 poin</span></h3>
     <label>Perbandingan Genotipe: <input id="m-ratio-geno" class="answer-input" placeholder="contoh: 1:2:1"></label>
     <label>Perbandingan Fenotipe: <input id="m-ratio-feno" class="answer-input" placeholder="contoh: 3:1"></label>
     <label>Kesimpulan (dinilai guru):
@@ -131,40 +133,46 @@
 <section id="page-di" class="page">
   <button type="button" class="btn-back" onclick="goTo('page-menu')">← Kembali ke Menu</button>
   <h2>🌽 Laboratorium Dihibrid</h2>
-  <p class="subtitle">Y = kuning (dominan) · y = putih · S = halus (dominan) · s = keriput</p>
+  <p class="subtitle">Y = kuning (dominan) · y = putih · S = halus (dominan) · s = keriput · <b>Total 50 poin</b></p>
 
+  <!-- TAHAP 1 -->
   <div class="stage">
-    <h3>Tahap 1: Gamet Parental <span class="points">10 poin</span></h3>
+    <h3>Tahap 1: Gamet Parental <span class="points">5 poin</span></h3>
     <p>Induk 1: <b>YYSS</b> (kuning-halus) &nbsp;×&nbsp; Induk 2: <b>yyss</b> (putih-keriput)</p>
     <label>Gamet Induk 1 (YYSS): <input id="d-g1" class="answer-input"></label>
     <label>Gamet Induk 2 (yyss): <input id="d-g2" class="answer-input"></label>
   </div>
 
+  <!-- TAHAP 2 -->
   <div class="stage">
-    <h3>Tahap 2: Filial 1 (F1) <span class="points">15 poin</span></h3>
+    <h3>Tahap 2: Filial 1 (F1) <span class="points">8 poin</span></h3>
     <label>Genotipe F1: <input id="d-f1-geno" class="answer-input"></label>
     <label>Fenotipe F1: <input id="d-f1-feno" class="answer-input"></label>
   </div>
 
+  <!-- TAHAP 3 -->
   <div class="stage">
-    <h3>Tahap 3: 4 Gamet F1 (YySs) <span class="points">15 poin</span></h3>
-    <p class="instruction">Tentukan empat macam gamet dari YySs (urutan bebas).</p>
+    <h3>Tahap 3: Gamet F1 (YySs × YySs) <span class="points">8 poin</span></h3>
+    <p class="instruction">Tentukan empat macam gamet yang dapat dibentuk oleh YySs.</p>
     <div class="gamet-grid">
-      <input id="d-g3a" class="answer-input" placeholder="Gamet 1">
-      <input id="d-g3b" class="answer-input" placeholder="Gamet 2">
-      <input id="d-g3c" class="answer-input" placeholder="Gamet 3">
-      <input id="d-g3d" class="answer-input" placeholder="Gamet 4">
+      <input id="d-g3a" class="answer-input" placeholder="Gamet 1" oninput="buildDiPunnett()">
+      <input id="d-g3b" class="answer-input" placeholder="Gamet 2" oninput="buildDiPunnett()">
+      <input id="d-g3c" class="answer-input" placeholder="Gamet 3" oninput="buildDiPunnett()">
+      <input id="d-g3d" class="answer-input" placeholder="Gamet 4" oninput="buildDiPunnett()">
     </div>
   </div>
 
+  <!-- TAHAP 4 -->
   <div class="stage">
-    <h3>Tahap 4: Kotak Punnett 4 × 4 <span class="points">40 poin</span></h3>
-    <p class="instruction">Header otomatis: <b>YS, Ys, yS, ys</b>. Isi 16 kotak dengan kombinasi alel.</p>
+    <h3>Tahap 4: Kotak Punnett 4 × 4 <span class="points">16 poin</span></h3>
+    <p class="instruction">Header baris &amp; kolom dari 4 gamet Tahap 3. Isi 16 kotak dengan gabungan alel baris + kolom.</p>
+    <div id="di-punnett-warning" class="instruction" style="display:none;color:#b9770e;">⚠️ Isi Tahap 3 dulu.</div>
     <table class="punnett" id="punnett-di"></table>
   </div>
 
+  <!-- TAHAP 5 -->
   <div class="stage">
-    <h3>Tahap 5: Analisis Fenotipe &amp; Genotipe <span class="points">20 poin</span></h3>
+    <h3>Tahap 5: Analisis Fenotipe &amp; Genotipe <span class="points">13 poin</span></h3>
     <p class="instruction">Hitung dari 16 kotak Punnett yang sudah kamu isi.</p>
     <label>Kuning Halus: <input type="number" id="d-fen-kh" class="answer-input small" min="0"></label>
     <label>Kuning Keriput: <input type="number" id="d-fen-kk" class="answer-input small" min="0"></label>
@@ -207,13 +215,15 @@
     <hr>
     <div class="identity-report" id="report-identity"></div>
     <hr>
-    <h4>Nilai Monohibrid: <span id="report-mono-score">-</span> / 100</h4>
-    <h4>Nilai Dihibrid: <span id="report-di-score">-</span> / 100</h4>
+    <h4>Nilai Monohibrid: <span id="report-mono-score">belum dikerjakan</span></h4>
+    <h4>Nilai Dihibrid: <span id="report-di-score">belum dikerjakan</span></h4>
+    <h4>Nilai Total: <span id="report-total">belum dikerjakan</span></h4>
+    <hr>
     <h4>Jumlah Benar: <span id="report-correct">-</span></h4>
     <h4>Jumlah Salah: <span id="report-wrong">-</span></h4>
-    <h4>Nilai Akhir: <span id="report-final">-</span> / 100</h4>
     <h4>Status: <span id="report-status">-</span></h4>
-    <p class="grade-note">⚠️ Kesimpulan tidak dinilai otomatis — akan dinilai oleh guru.</p>
+    <p class="grade-note">⚠️ Kesimpulan dinilai oleh guru (tidak dinilai otomatis).</p>
+    <p class="grade-note">📤 Unduh PDF lalu kirim ke guru lewat WhatsApp/Google Classroom.</p>
     <hr>
     <p class="submission-code">Kode Pengumpulan: <b id="report-code">-</b></p>
   </div>
