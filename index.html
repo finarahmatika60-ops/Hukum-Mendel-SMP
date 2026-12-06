@@ -87,34 +87,35 @@
 
   <!-- TAHAP 1 -->
   <div class="stage">
-    <h3>Tahap 1: Gamet Parental <span class="points">10 poin</span></h3>
+    <h3>Tahap 1: Persilangan Parental (P₁) <span class="points">10 poin</span></h3>
     <p>Induk 1: <b>BB</b> (hitam) &nbsp;×&nbsp; Induk 2: <b>bb</b> (putih)</p>
     <p class="instruction">Tentukan gamet yang dapat dihasilkan masing-masing induk.</p>
-    <label>Gamet Induk 1 (BB): <input id="m-g1" class="answer-input" oninput="syncMonoF1Header()"></label>
-    <label>Gamet Induk 2 (bb): <input id="m-g2" class="answer-input" oninput="syncMonoF1Header()"></label>
+    <label>Gamet Induk 1 (BB): <input id="m-g1" class="answer-input"></label>
+    <label>Gamet Induk 2 (bb): <input id="m-g2" class="answer-input"></label>
   </div>
 
-  <!-- TAHAP 2 -->
+  <!-- TAHAP 2: TANPA PUNNETT -->
   <div class="stage">
-    <h3>Tahap 2: Filial 1 (F1) <span class="points">10 poin</span></h3>
-    <p class="instruction">Kotak Punnett memakai gamet dari Tahap 1. Isi tiap kotak dengan kombinasi alel yang bertemu.</p>
-    <table class="punnett" id="punnett-f1"></table>
-    <label>Genotipe F1: <input id="m-f1-geno" class="answer-input"></label>
-    <label>Fenotipe F1: <input id="m-f1-feno" class="answer-input"></label>
+    <h3>Tahap 2: Keturunan Pertama (F₁) <span class="points">10 poin</span></h3>
+    <p class="instruction">Berdasarkan persilangan BB × bb, tentukan genotipe dan fenotipe keturunan pertamanya.</p>
+    <label>Genotipe F₁: <input id="m-f1-geno" class="answer-input"></label>
+    <label>Fenotipe F₁: <input id="m-f1-feno" class="answer-input"></label>
   </div>
 
-  <!-- TAHAP 3 -->
+  <!-- TAHAP 3: Gamet + SATU Punnett 2x2 -->
   <div class="stage">
-    <h3>Tahap 3: Gamet F1 (Bb × Bb) &amp; Punnett F2 <span class="points">20 poin</span></h3>
-    <label>Gamet Induk 1 (Bb): <input id="m-g3" class="answer-input" oninput="syncMonoF2Header()"></label>
-    <label>Gamet Induk 2 (Bb): <input id="m-g4" class="answer-input" oninput="syncMonoF2Header()"></label>
-    <p class="instruction">Isi kotak Punnett F2 berikut. Header otomatis dari gamet yang kamu isi.</p>
+    <h3>Tahap 3: Persilangan Sesama F₁ (P₂) <span class="points">20 poin</span></h3>
+    <p>Persilangan: <b>Bb</b> × <b>Bb</b></p>
+    <label>Gamet Induk 1 (Bb): <input id="m-g3" class="answer-input" oninput="buildMonoPunnettF2()"></label>
+    <label>Gamet Induk 2 (Bb): <input id="m-g4" class="answer-input" oninput="buildMonoPunnettF2()"></label>
+    <p class="instruction">Isi kotak Punnett F₂ berikut. Header otomatis dari gamet yang kamu isi.</p>
+    <div id="mono-punnett-warning" class="instruction" style="display:none;color:#b9770e;">⚠️ Isi gamet dulu.</div>
     <table class="punnett" id="punnett-f2"></table>
   </div>
 
   <!-- TAHAP 4 -->
   <div class="stage">
-    <h3>Tahap 4: Analisis Hasil F2 <span class="points">10 poin</span></h3>
+    <h3>Tahap 4: Perbandingan Keturunan Kedua (F₂) <span class="points">10 poin</span></h3>
     <label>Perbandingan Genotipe: <input id="m-ratio-geno" class="answer-input"></label>
     <label>Perbandingan Fenotipe: <input id="m-ratio-feno" class="answer-input"></label>
     <label>Kesimpulan (dinilai guru):
@@ -135,24 +136,38 @@
   <h2>🌽 Laboratorium Dihibrid</h2>
   <p class="subtitle">Y = kuning (dominan) · y = putih · S = halus (dominan) · s = keriput · <b>Total 50 poin</b></p>
 
+  <!-- PANDUAN FENOTIPE -->
+  <div class="stage" style="background:#faf8ff;border-left-color:#a29bfe;">
+    <h3>📌 Panduan Fenotipe</h3>
+    <ul style="margin:6px 0 6px 20px;line-height:1.7;">
+      <li>Y (kuning) dominan terhadap y (putih); S (halus) dominan terhadap s (keriput).</li>
+      <li><b>Y_S_</b> = kuning halus</li>
+      <li><b>Y_ss</b> = kuning keriput</li>
+      <li><b>yyS_</b> = putih halus</li>
+      <li><b>yyss</b> = putih keriput</li>
+    </ul>
+  </div>
+
   <!-- TAHAP 1 -->
   <div class="stage">
-    <h3>Tahap 1: Gamet Parental <span class="points">5 poin</span></h3>
-    <p>Induk 1: <b>YYSS</b> (kuning-halus) &nbsp;×&nbsp; Induk 2: <b>yyss</b> (putih-keriput)</p>
+    <h3>Tahap 1: Persilangan Parental (P₁) <span class="points">5 poin</span></h3>
+    <p>Induk 1: <b>YYSS</b> (kuning halus homozigot) &nbsp;×&nbsp; Induk 2: <b>yyss</b> (putih keriput homozigot)</p>
     <label>Gamet Induk 1 (YYSS): <input id="d-g1" class="answer-input"></label>
     <label>Gamet Induk 2 (yyss): <input id="d-g2" class="answer-input"></label>
   </div>
 
-  <!-- TAHAP 2 -->
+  <!-- TAHAP 2: TANPA TABEL -->
   <div class="stage">
-    <h3>Tahap 2: Filial 1 (F1) <span class="points">8 poin</span></h3>
-    <label>Genotipe F1: <input id="d-f1-geno" class="answer-input"></label>
-    <label>Fenotipe F1: <input id="d-f1-feno" class="answer-input"></label>
+    <h3>Tahap 2: Keturunan Pertama (F₁) <span class="points">8 poin</span></h3>
+    <p class="instruction">Berdasarkan persilangan YYSS × yyss, tentukan genotipe dan fenotipe F₁.</p>
+    <label>Genotipe F₁: <input id="d-f1-geno" class="answer-input"></label>
+    <label>Fenotipe F₁: <input id="d-f1-feno" class="answer-input"></label>
   </div>
 
   <!-- TAHAP 3 -->
   <div class="stage">
-    <h3>Tahap 3: Gamet F1 (YySs × YySs) <span class="points">8 poin</span></h3>
+    <h3>Tahap 3: Persilangan Sesama F₁ (P₂) <span class="points">8 poin</span></h3>
+    <p>Persilangan: <b>YySs</b> × <b>YySs</b></p>
     <p class="instruction">Tentukan empat macam gamet yang dapat dibentuk oleh YySs.</p>
     <div class="gamet-grid">
       <input id="d-g3a" class="answer-input" oninput="buildDiPunnett()">
@@ -164,14 +179,15 @@
 
   <!-- TAHAP 4 -->
   <div class="stage">
-    <h3>Tahap 4: Kotak Punnett 4 × 4 <span class="points">16 poin</span></h3>
-    <p class="instruction">Header baris &amp; kolom dari 4 gamet Tahap 3. Isi 16 kotak dengan gabungan alel baris + kolom.</p>
+    <h3>Tahap 4: Kotak Punnett F₂ <span class="points">16 poin</span></h3>
+    <p class="instruction">Header baris &amp; kolom diambil dari 4 gamet Tahap 3. Isi 16 kotak dengan gabungan alel baris + kolom.</p>
+    <div id="di-punnett-warning" class="instruction" style="display:none;color:#b9770e;">⚠️ Isi Tahap 3 dulu.</div>
     <table class="punnett" id="punnett-di"></table>
   </div>
 
   <!-- TAHAP 5 -->
   <div class="stage">
-    <h3>Tahap 5: Analisis Fenotipe &amp; Genotipe <span class="points">13 poin</span></h3>
+    <h3>Tahap 5: Perbandingan Keturunan Kedua (F₂) <span class="points">13 poin</span></h3>
     <p class="instruction">Hitung dari 16 kotak Punnett yang sudah kamu isi.</p>
     <label>Kuning Halus: <input type="number" id="d-fen-kh" class="answer-input small" min="0"></label>
     <label>Kuning Keriput: <input type="number" id="d-fen-kk" class="answer-input small" min="0"></label>
@@ -180,13 +196,13 @@
     <label>Rasio Fenotipe: <input id="d-ratio" class="answer-input"></label>
 
     <details class="genotype-detail">
-      <summary>📊 Analisis Genotipe F2 (opsional, tidak dinilai otomatis)</summary>
+      <summary>📊 Analisis Genotipe F₂ (opsional, tidak dinilai)</summary>
       <div class="genotype-grid">
         <label>YYSS <input type="number" id="g-YYSS" class="answer-input small" min="0"></label>
         <label>YYSs <input type="number" id="g-YYSs" class="answer-input small" min="0"></label>
-        <label>YYss <input type="number" id="g-YYss" class="answer-input small" min="0"></label>
         <label>YySS <input type="number" id="g-YySS" class="answer-input small" min="0"></label>
         <label>YySs <input type="number" id="g-YySs" class="answer-input small" min="0"></label>
+        <label>YYss <input type="number" id="g-YYss" class="answer-input small" min="0"></label>
         <label>Yyss <input type="number" id="g-Yyss" class="answer-input small" min="0"></label>
         <label>yySS <input type="number" id="g-yySS" class="answer-input small" min="0"></label>
         <label>yySs <input type="number" id="g-yySs" class="answer-input small" min="0"></label>
@@ -198,6 +214,7 @@
       <textarea id="d-conclusion" class="answer-input" oninput="markConclusion('di')"></textarea>
       <span class="conclusion-status" id="d-conclusion-status">Belum diisi</span>
     </label>
+    <p class="grade-note" style="margin-top:8px;">⚠️ Kesimpulan dinilai oleh guru.</p>
   </div>
 
   <button type="button" class="btn-primary" onclick="checkDi()">✅ PERIKSA JAWABAN</button>
